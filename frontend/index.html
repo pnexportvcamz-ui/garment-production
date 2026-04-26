@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Garment ERP Production</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 20px; background:#fafafa; }
+      .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+      .card { background:#fff; border:1px solid #ddd; border-radius:10px; padding:16px; }
+      input, select, button { padding:8px; margin:4px 4px 4px 0; }
+      table { width:100%; border-collapse: collapse; font-size: 13px; }
+      th, td { border:1px solid #ddd; padding:6px; text-align:left; }
+      .muted { color:#666; font-size:12px; }
+      .kpi { font-weight:bold; margin-right:10px; }
+      #log { background:#111; color:#80ff80; min-height:120px; padding:10px; white-space:pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>Garment ERP - Production Software</h1>
+    <p class="muted">Fresh build with master linking, production orders, operation tracking, and live dashboard.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h3>Master Management</h3>
+        <select id="masterType"></select>
+        <input id="masterCode" placeholder="Code" />
+        <input id="masterName" placeholder="Name" />
+        <button id="saveMaster">Save Master</button>
+      </section>
+
+      <section class="card">
+        <h3>Production Order</h3>
+        <input id="poNo" placeholder="PO Number" />
+        <input id="quantity" type="number" min="1" placeholder="Qty" />
+        <input id="exFactoryDate" type="date" />
+        <div>
+          <select id="buyerId"></select>
+          <select id="styleId"></select>
+          <select id="fabricId"></select>
+          <select id="colorId"></select>
+          <select id="sizeId"></select>
+          <select id="unitId"></select>
+          <select id="seasonId"></select>
+        </div>
+        <button id="saveOrder">Create Order</button>
+      </section>
+    </div>
+
+    <section class="card">
+      <h3>Dashboard</h3>
+      <div id="kpis"></div>
+      <div id="stages" class="muted"></div>
+    </section>
+
+    <section class="card">
+      <h3>Order + Operation Board</h3>
+      <table>
+        <thead><tr><th>PO</th><th>Buyer</th><th>Status</th><th>Stage</th><th>Progress</th><th>Update</th></tr></thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h3>System Log</h3>
+      <div id="log"></div>
+    </section>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
